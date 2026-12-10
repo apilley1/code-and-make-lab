@@ -1,0 +1,14 @@
+.tutor-text .t-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.5rem 0; }
+.tutor-text .t-row a { text-decoration: none; }
+.tutor-text pre {
+  max-height: 22rem; overflow: auto; white-space: pre-wrap; word-break: break-word;
+  background: #f6f8fb; border: 1px solid #d5dce6; border-radius: 8px;
+  padding: 0.9rem 1rem; font-size: 0.85rem; line-height: 1.45;
+}
+.tutor-text pre:focus-visible { outline: 3px solid #2a55c9; outline-offset: 2px; }
+.test-table { border-collapse: collapse; width: 100%; margin: 0.5rem 0 1rem; }
+.test-table th, .test-table td { border: 1px solid #d5dce6; padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+.test-table th { background: #f6f8fb; }
+.prose details { margin: 0.4rem 0; border: 1px solid #d5dce6; border-radius: 8px; padding: 0.5rem 0.8rem; }
+.prose details summary { cursor: pointer; font-weight: 600; }
+.copy-msg { margin-left: 0.5rem; }

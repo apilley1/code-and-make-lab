@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// School editions (site/school.js): a school subdomain such as myschool.codeandmakelab.com opens the school's own home page.
+(function () {
+  var schools = {};
+  var host = location.hostname.toLowerCase(), id = null;
+  var preview = /\.pages\.dev$/.test(host) || host === "localhost" || host === "127.0.0.1";
+  if (!preview && schools[host.split(".")[0]]) id = host.split(".")[0];
+  if (preview) {
+    try {
+      var asked = new URLSearchParams(location.search).get("school");
+      if (asked !== null) { if (schools[asked]) localStorage.setItem("cml:school-preview", asked); else localStorage.removeItem("cml:school-preview"); }
+      id = localStorage.getItem("cml:school-preview");
+    } catch (e) { id = null; }
+  }
+  if (id && schools[id]) location.replace(schools[id] + location.hash);
+})();
+</script>
+  <title>Code and Make Lab: free micro:bit coding for schools</title>
+  <meta name="description" content="Free micro:bit coding for schools: step-by-step Python tutorials, guided projects, a design project, an AI tutor that helps students think, and a robot arm simulator. No accounts, no ads.">
+  <link rel="icon" href="./site/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Code and Make Lab">
+  <meta property="og:title" content="Code and Make Lab: free micro:bit coding for schools">
+  <meta property="og:description" content="Step-by-step micro:bit Python tutorials, a design project, an AI tutor that helps students think, and a robot arm simulator. Free, no accounts, made in Australia.">
+  <meta property="og:image" content="https://codeandmakelab.com/site/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Code and Make Lab: free micro:bit coding for schools">
+  <meta property="og:url" content="https://codeandmakelab.com/">
+  <meta property="og:locale" content="en_AU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Code and Make Lab: free micro:bit coding for schools">
+  <meta name="twitter:description" content="Step-by-step micro:bit Python tutorials, a design project, an AI tutor that helps students think, and a robot arm simulator. Free, no accounts.">
+  <meta name="twitter:image" content="https://codeandmakelab.com/site/og-image.png">
+  <link rel="canonical" href="https://codeandmakelab.com/">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./site/site.css">
+  <link rel="stylesheet" href="./home/home.css">
+  <link rel="stylesheet" href="./site/brand.css">
+</head>
+<body class="cml-page">
+  <a class="skip-link" href="#main">Skip to the page</a>
+  <header class="top">
+    <h1><a class="cml-brand" href="./">Code and Make Lab</a></h1>
+    <nav id="site-nav" data-root="./" data-page="home"></nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="wrap">
+        <h2 id="hero-h">Learn to code the BBC micro:bit, one small step at a time.</h2>
+        <p class="lead">Code and Make Lab is a free website for students in Years 5 to 9 and their teachers. Students write real Python, test it in a simulator or on a micro:bit, and learn to check their own work. There are no accounts and no ads.</p>
+        <div class="cta">
+          <a class="btn primary" href="code.html">Start coding</a>
+          <a class="btn secondary" href="teachers/">For teachers</a>
+        </div>
+        <p class="hero-note">Works in Chrome or Edge. You don't need a micro:bit to begin: the simulator runs in the page.</p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="do-h">
+      <div class="wrap">
+        <h2 id="do-h">What students do</h2>
+        <p class="intro">Students build up from a first program to a project of their own. Each part is short, and each one asks them to test and explain what they did.</p>
+        <ul class="cards">
+          <li><h3>Skills tasks</h3><p>Five tasks with step-by-step tutorials. Hints come one at a time, and "Check my code" says what is working and what isn't yet.</p></li>
+          <li><h3>Guided projects</h3><p>Build a Virtual pet, a Night light that reads the light sensor, a Reaction game, and Radio messages between two micro:bits.</p></li>
+          <li><h3>A design project</h3><p>Four stages that follow the design process: plan, build, test and evaluate. Students write down what they found and what they changed.</p></li>
+          <li><h3>An AI tutor that helps them think</h3><p>Students fill in what they expect, what happens and what they tried. The site builds a clear prompt with their code. They copy it and paste it into a tutor themselves, then log whether the AI was right.</p></li>
+          <li><h3>Code cards and error help</h3><p>Every micro:bit idea in MakeCode blocks and in Python, side by side. Error messages are explained in plain English.</p></li>
+          <li><h3>Robot Ready</h3><p>A robot arm simulator. Students write short Python programs to move the arm and complete three challenges. Teachers open it with a class code.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band tint" aria-labelledby="start-h">
+      <div class="wrap">
+        <h2 id="start-h">How to start</h2>
+        <ol class="steps">
+          <li><strong>Open the coding page</strong>Press "Start coding". There is nothing to sign up for.</li>
+          <li><strong>Pick a skills task</strong>Read the steps, write your Python, and watch it run in the simulator. Plug in a micro:bit and send it over USB if you have one.</li>
+          <li><strong>Download your work</strong>Your work saves in this browser. Use File, then "Download all my work", to keep a copy or hand it in.</li>
+        </ol>
+        <div class="cta" style="margin-top:1.5rem"><a class="btn primary" href="code.html">Start coding</a><a class="btn secondary" href="help/#students">Help for students</a></div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="teach-h">
+      <div class="wrap split">
+        <div>
+          <h2 id="teach-h">For teachers and other schools</h2>
+          <p class="intro">It is built by a design and technology teacher for the classroom, and it is free to use.</p>
+          <ul class="tick">
+            <li>No student accounts or logins to set up</li>
+            <li>Class codes keep students on track: one opens MakeCode blocks, one opens Robot Ready</li>
+            <li>Connect your school's own AI tutors (Cogniti, a custom GPT, Gemini, Copilot and more) with a class link, with no files to edit</li>
+            <li>Students download their work and hand it in. You read it on <a href="teacher/">Review student work</a>, which never uploads anything</li>
+            <li>Designed for Years 5 to 9, built around the NSW Technology 7 to 8 syllabus</li>
+          </ul>
+          <div class="cta" style="margin-top:1.25rem"><a class="btn secondary" href="teachers/">Read the teacher guide</a></div>
+        </div>
+        <div>
+          <h2>Privacy first</h2>
+          <p class="intro">There are no accounts, no ads and no tracking. Student work is saved only in the student's own browser. Nothing is sent to an AI automatically: students copy and paste the prompt themselves. <a href="privacy/">Read the privacy statement</a>.</p>
+          <h2 style="margin-top:1.5rem">What you need</h2>
+          <ul class="tick">
+            <li>A laptop or Chromebook with Chrome or Edge (needed to send code to a micro:bit over USB)</li>
+            <li>A BBC micro:bit V2 is recommended. Without one, the simulator still works</li>
+            <li>A USB cable, if students are using a micro:bit</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="cml-footer" data-root="./"></footer>
+  <script type="module" src="./site/brand.js"></script>
+  <script type="module" src="./site/site.js"></script>
+</body>
+</html>

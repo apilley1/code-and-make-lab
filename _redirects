@@ -1,0 +1,9 @@
+# Keep repo docs and tests off the public site.
+/docs/* / 302
+/tests/* / 302
+/README.md / 302
+/PUBLIC-README.md / 302
+/tools/* / 302
+/robot-ready/docs/* / 302
+/robot-ready/tests/* / 302
+/robot-ready/README.md / 302

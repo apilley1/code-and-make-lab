@@ -1,0 +1,20 @@
+// My progress and Review student work. Serve the site on port 8765, then: node tests/progress.e2e.mjs (needs Playwright).
+import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import fs from 'fs'; fs.mkdirSync('/tmp/t', { recursive: true });
+const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:8765/code.html#skills'); await p.waitForTimeout(3000);
+await p.selectOption('#task-select', 'guided-night-light'); await p.waitForTimeout(1800);
+await p.evaluate(() => window.studio.load('from microbit import *\nwhile True:\n    display.scroll(display.read_light_level())\n')); await p.waitForTimeout(400);
+await p.click('text=Check my code'); await p.waitForTimeout(1600);
+await p.click('#menu-file');
+const [d] = await Promise.all([p.waitForEvent('download'), p.click('text=Download all my work (.json)')]);
+fs.copyFileSync(await d.path(), '/tmp/t/student.json');
+await p.click('#menu-log'); await p.click('text=My progress'); await p.waitForSelector('.sum-tiles');
+console.log('tiles', (await p.textContent('.sum-tiles')).replace(/\s+/g,' '));
+await p.screenshot({ path: '/tmp/t/progress.png', fullPage: false });
+await p.goto('http://localhost:8765/teacher/'); await p.waitForTimeout(500);
+await p.setInputFiles('#files', ['/tmp/t/student.json']); await p.waitForSelector('.sum-tiles');
+console.log('msg', await p.textContent('#msg'));
+await p.screenshot({ path: '/tmp/t/teacher.png' });
+console.log('errors', errs); await b.close();

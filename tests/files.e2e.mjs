@@ -1,0 +1,72 @@
+// File menu (download .py / all my work / .robot.json, open files) and school tutor class links. Serve the site on port 8765, then: node tests/files.e2e.mjs (needs Playwright).
+import { createRequire } from 'module'; const { chromium } = createRequire(import.meta.url)('playwright');
+import fs from 'fs'; fs.mkdirSync('/tmp/t', { recursive: true });
+const B = 'http://localhost:8765/';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1366, height: 800 }, acceptDownloads: true, permissions: ['clipboard-read','clipboard-write'] });
+const p = await ctx.newPage();
+const errs = []; p.on('pageerror', e => errs.push(e.message));
+await p.goto(B + 'code.html'); await p.waitForSelector('#menu-file');
+await p.waitForTimeout(3000);
+await p.fill('#p-name', 'Sam Lee').catch(()=>{});
+await p.evaluate(() => window.studio.load('from microbit import *\ndisplay.show(Image.HAPPY)\n'));
+await p.waitForTimeout(500);
+await p.click('#menu-file');
+console.log('status:', await p.textContent('[data-file-status]'));
+await p.screenshot({ path: '/tmp/t/file-menu.png' });
+let [d] = await Promise.all([p.waitForEvent('download'), p.click('text=Download this program')]);
+console.log('py name', d.suggestedFilename()); const py = fs.readFileSync(await d.path(), 'utf8'); console.log('py content ok', py.includes('Image.HAPPY'));
+await p.click('#menu-file');
+[d] = await Promise.all([p.waitForEvent('download'), p.click('text=Download all my work (.json)')]);
+console.log('all name', d.suggestedFilename()); const all = JSON.parse(fs.readFileSync(await d.path(), 'utf8')); console.log('all keys', Object.keys(all).join(','));
+fs.writeFileSync('/tmp/t/other.py', 'from microbit import *\ndisplay.scroll("opened")\n');
+await p.click('#menu-file');
+const fc = p.waitForEvent('filechooser'); await p.click('text=Open a file…'); (await fc).setFiles('/tmp/t/other.py');
+await p.waitForSelector('dialog.site-dialog'); await p.screenshot({ path: '/tmp/t/open-confirm.png' });
+await p.click('dialog.site-dialog >> text=Open it'); await p.waitForTimeout(500);
+console.log('opened code', JSON.stringify(Object.values(await p.evaluate(() => window.studio.getFiles()))[0]));
+console.log('toast', await p.textContent('#site-toast'));
+// open an all-my-work file in a fresh context
+const ctx2 = await b.newContext({ viewport: { width: 1366, height: 800 } }); const p2 = await ctx2.newPage();
+await p2.goto(B + 'code.html'); await p2.waitForSelector('#menu-file'); await p2.waitForTimeout(1500);
+fs.writeFileSync('/tmp/t/all.json', JSON.stringify(all));
+await p2.click('#menu-file'); const fc2 = p2.waitForEvent('filechooser'); await p2.click('text=Open a file…'); (await fc2).setFiles('/tmp/t/all.json');
+await p2.waitForTimeout(500); console.log('restore toast', await p2.textContent('#site-toast'));
+// tutor class link
+await p2.goto(B + 'help/#connect'); await p2.waitForTimeout(500);
+await p2.fill('#t-coding', 'http://evil.example.com/x'); await p2.click('text=Make my class link'); console.log('bad msg', await p2.textContent('#t-msg'));
+await p2.fill('#t-coding', 'https://tutor.myschool.example/gpt'); await p2.click('text=Make my class link'); console.log('other msg', await p2.textContent('#t-msg'));
+await p2.fill('#t-coding', 'https://app.cogniti.ai/agents/aaa111/chat'); await p2.fill('#t-robot', 'https://app.cogniti.ai/agents/bbb222/chat');
+await p2.click('text=Make my class link'); const link = await p2.inputValue('#t-link'); console.log('link', link);
+await p2.screenshot({ path: '/tmp/t/connect.png' });
+await p2.goto(link); await p2.waitForSelector('#menu-coding'); await p2.waitForTimeout(800);
+console.log('url after', p2.url(), 'toast', await p2.textContent('#site-toast'));
+console.log('open-assistant href', await p2.getAttribute('#open-assistant-top', 'href'));
+await p2.click('#menu-coding'); console.log('menu tutor', await p2.getAttribute('text=Coding AI tutor ↗', 'href'));
+await p2.evaluate(() => localStorage.setItem('code-and-make-lab:robot-ready-unlocked','yes'));
+await p2.goto(B + 'robot-ready/'); await p2.waitForTimeout(2500);
+await p2.click('#menu-robot'); console.log('robot tutor', await p2.getAttribute('text=Robot Ready AI tutor ↗', 'href'));
+await p2.keyboard.press('Escape');
+await p2.click('#menu-file'); console.log('robot status', await p2.textContent('[data-file-status]'));
+await p2.screenshot({ path: '/tmp/t/robot-file.png' });
+const ctx3 = await b.newContext({ acceptDownloads: true }); const p3 = await ctx3.newPage();
+await ctx3.addInitScript(() => localStorage.setItem('code-and-make-lab:robot-ready-unlocked','yes'));
+await p3.goto(B + 'robot-ready/'); await p3.waitForTimeout(2500);
+await p3.click('#menu-file'); [d] = await Promise.all([p3.waitForEvent('download'), p3.click('text=Download my program (.robot.json)')]); console.log('robot file', d.suggestedFilename());
+// non-https class link rejected
+await p3.goto(B + 'code.html?coding-tutor=' + encodeURIComponent('http://evil.example.com/')); await p3.waitForTimeout(800);
+console.log('bad link toast', await p3.textContent('#site-toast'));
+// other host: student says No, then Yes
+await p3.goto(B + 'code.html?coding-tutor=' + encodeURIComponent('https://tutor.myschool.example/gpt')); await p3.waitForSelector('dialog.site-dialog');
+console.log('confirm text', await p3.textContent('dialog.site-dialog p')); await p3.click('dialog.site-dialog >> text=No'); await p3.waitForTimeout(300);
+console.log('after no', await p3.textContent('#site-toast'), await p3.evaluate(() => localStorage.getItem('code-and-make-lab:school-tutors')));
+await p3.goto(B + 'code.html?coding-tutor=' + encodeURIComponent('https://tutor.myschool.example/gpt')); await p3.waitForSelector('dialog.site-dialog');
+await p3.click('dialog.site-dialog >> text=Yes, use it'); await p3.waitForLoadState(); await p3.waitForSelector('#menu-coding'); await p3.waitForTimeout(800);
+console.log('after yes', await p3.textContent('#site-toast'), await p3.getAttribute('#open-assistant-top', 'href'));
+await p3.click('#menu-coding'); console.log('menu tutor other', await p3.getAttribute('text=Coding AI tutor ↗', 'href')); await p3.keyboard.press('Escape');
+console.log('on task other', await p3.evaluate(async () => (await import('/site/focus.js')).isOnTaskUrl('https://tutor.myschool.example/gpt?x=1')), await p3.evaluate(async () => (await import('/site/focus.js')).isOnTaskUrl('https://tutor.myschool.example/other')));
+// forget
+await p2.goto(B + 'help/#connect'); await p2.waitForTimeout(500); console.log('current', await p2.textContent('#t-current'));
+await p2.click('#t-forget'); console.log('after forget', await p2.textContent('#t-current'));
+console.log('errors', errs);
+await b.close();

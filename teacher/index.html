@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review student work · Code and Make Lab</title>
+<meta name="description" content="Open students' downloaded work files and read each student's progress, code and AI log on one page. Files are read in your browser and never uploaded.">
+<link rel="icon" href="../site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../site/site.css">
+  <link rel="stylesheet" href="../help/help.css">
+  <link rel="stylesheet" href="../css/summary.css">
+  <link rel="stylesheet" href="../site/brand.css">
+</head>
+<body class="help-page">
+  <header class="top">
+    <h1><a class="cml-brand" href="../" data-section="Review student work">Code and Make Lab</a></h1>
+    <nav id="site-nav" data-root="../" data-page="teacher"></nav>
+  </header>
+  <main class="help">
+    <p class="lead">For teachers: open the "all my work" files your students hand in (File &gt; Download all my work). Each one shows on a single page: tutorial progress, skills tasks with their code, the project and the AI log. Nothing is uploaded: the files are read in this browser only and aren't kept.</p>
+    <div class="sum-actions">
+      <label class="site-btn" for="files">Open student files…</label>
+      <input id="files" type="file" accept=".json,application/json" multiple hidden>
+      <button type="button" id="print" class="site-btn ghost" hidden>Print this student</button>
+    </div>
+    <p id="msg" class="hint" role="status"></p>
+    <nav id="students" class="sum-students" aria-label="Students"></nav>
+    <div id="summary"></div>
+  </main>
+  <footer class="cml-footer" data-root="../"></footer>
+  <script type="module" src="../site/brand.js"></script>
+  <script type="module" src="../site/site.js"></script>
+  <script type="module" src="teacher.js"></script>
+</body>
+</html>

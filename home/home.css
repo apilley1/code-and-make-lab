@@ -1,0 +1,83 @@
+/* Home, For teachers, Privacy and About pages. Loaded after css/style.css and site/site.css,
+   before site/brand.css. Brand colours come from the --cml-* variables. */
+body.cml-page { display: block; height: auto; background: #fff; color: var(--cml-ink); line-height: 1.6; font-size: 1.0625rem; }
+.cml-page main { display: block; }
+.cml-page a { color: var(--cml-blue-strong); }
+.cml-page a:hover { text-decoration-thickness: 2px; }
+.cml-page :focus-visible { outline: 3px solid var(--cml-blue); outline-offset: 2px; }
+.cml-page h2, .cml-page h3 { font-family: var(--cml-display); font-weight: 500; color: var(--cml-navy); letter-spacing: -0.01em; }
+.cml-page code { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 0.88em; background: var(--cml-blue-weak); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--cml-navy); color: #fff !important; padding: 0.5rem 0.9rem; z-index: 50; }
+.skip-link:focus { left: 0; }
+
+.wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+.narrow { max-width: 46rem; }
+
+/* hero */
+.hero { background: linear-gradient(180deg, var(--cml-blue-weak), #fff); border-bottom: 1px solid var(--cml-line); padding: 3.5rem 0 3rem; }
+.hero h2 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; margin: 0 0 1rem; color: var(--cml-navy); max-width: 22ch; }
+.hero p.lead { font-size: 1.2rem; max-width: 40rem; color: var(--cml-ink-2); margin: 0 0 1.5rem; }
+.hero-note { font-size: 0.95rem; color: var(--cml-muted); margin: 1rem 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.btn { display: inline-block; padding: 0.75rem 1.4rem; border-radius: 6px; font-weight: 700; text-decoration: none; border: 1px solid var(--cml-blue); font-size: 1.05rem; }
+.cml-page a.btn.primary { background: var(--cml-blue); color: #fff; }
+.cml-page a.btn.primary:hover { background: var(--cml-blue-strong); text-decoration: none; }
+.cml-page a.btn.secondary { background: #fff; color: var(--cml-blue-strong); border-color: #c4c9d2; }
+.cml-page a.btn.secondary:hover { background: var(--cml-paper); text-decoration: none; }
+
+/* sections */
+.band { padding: 3rem 0; }
+.band.tint { background: var(--cml-paper); border-top: 1px solid var(--cml-line); border-bottom: 1px solid var(--cml-line); }
+.band h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); margin: 0 0 0.5rem; }
+.band .intro { max-width: 42rem; color: var(--cml-ink-2); margin: 0 0 1.5rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.cards li { background: #fff; border: 1px solid var(--cml-line); border-top: 4px solid var(--cml-blue); border-radius: 8px; padding: 1.1rem 1.2rem; }
+.cards h3 { font-size: 1.15rem; margin: 0 0 0.35rem; }
+.cards p { margin: 0; color: var(--cml-ink-2); font-size: 1rem; }
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.steps li { counter-increment: step; position: relative; padding: 1rem 1.2rem 1rem 4rem; background: #fff; border: 1px solid var(--cml-line); border-radius: 8px; }
+.steps li::before { content: counter(step); position: absolute; left: 1rem; top: 0.9rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--cml-blue); color: #fff; font-family: var(--cml-display); font-weight: 500; display: flex; align-items: center; justify-content: center; }
+.steps strong { display: block; font-family: var(--cml-display); font-weight: 500; color: var(--cml-navy); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.tick { list-style: none; padding: 0; margin: 0.75rem 0 0; }
+.tick li { padding-left: 1.7rem; position: relative; margin: 0.45rem 0; }
+.tick li::before { content: ""; position: absolute; left: 0.2rem; top: 0.45rem; width: 0.55rem; height: 0.95rem; border: solid var(--cml-ok); border-width: 0 3px 3px 0; transform: rotate(40deg) scale(0.8); }
+
+/* prose pages */
+.page-head { background: var(--cml-blue-weak); border-bottom: 1px solid var(--cml-line); padding: 2.5rem 0 2rem; }
+.page-head h2 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); margin: 0 0 0.5rem; line-height: 1.15; }
+.page-head p { margin: 0; font-size: 1.15rem; color: var(--cml-ink-2); max-width: 40rem; }
+.prose { padding: 2rem 0 1rem; }
+.prose section { margin: 0 0 2.25rem; }
+.prose h2 { font-size: 1.6rem; margin: 2.2rem 0 0.5rem; padding-top: 1.2rem; border-top: 1px solid var(--cml-line); }
+.prose section:first-child h2 { border-top: 0; padding-top: 0; margin-top: 0; }
+.prose h3 { font-size: 1.2rem; margin: 1.5rem 0 0.3rem; }
+.prose ol, .prose ul { padding-left: 1.4rem; }
+.prose li { margin: 0.35rem 0; }
+.prose table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; font-size: 0.97rem; display: block; overflow-x: auto; }
+.prose th, .prose td { border: 1px solid var(--cml-line); padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+.prose th { background: var(--cml-blue-weak); color: var(--cml-navy); }
+.toc { background: var(--cml-paper); border: 1px solid var(--cml-line); border-radius: 8px; padding: 0.9rem 1.2rem; margin: 0 0 1.5rem; }
+.toc p { margin: 0 0 0.3rem; font-weight: 700; }
+.toc ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; }
+.callout { background: var(--cml-amber-weak); border-left: 4px solid var(--cml-amber); padding: 0.75rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; }
+.callout p { margin: 0; }
+.faq details { border: 1px solid var(--cml-line); border-radius: 8px; padding: 0.2rem 1rem; margin: 0.6rem 0; background: #fff; }
+.faq summary { cursor: pointer; font-weight: 700; padding: 0.6rem 0; color: var(--cml-navy); }
+.faq details[open] summary { margin-bottom: 0.2rem; }
+.faq details p { margin: 0.3rem 0 0.8rem; }
+
+@media (max-width: 760px) {
+  .hero { padding: 2.25rem 0 2rem; }
+  .split { grid-template-columns: 1fr; gap: 1rem; }
+  .band { padding: 2.25rem 0; }
+  .cml-page { font-size: 1rem; }
+}
+
+/* keep the shared menu bar inside narrow screens */
+@media (max-width: 640px) {
+  .cml-page .top { gap: 0.25rem 0.5rem; }
+  .cml-page .top #site-nav { max-width: 100%; }
+  .cml-page .site-nav { flex-wrap: wrap; }
+  .cml-page .site-menu-btn { padding-left: 0.5rem; padding-right: 0.5rem; }
+}

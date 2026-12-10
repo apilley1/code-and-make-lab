@@ -1,0 +1,26 @@
+.cards-page { max-width: 68rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cards-tools { display: flex; gap: 0.75rem; align-items: center; margin: 0.5rem 0; }
+.cards-tools input { flex: 1; max-width: 28rem; padding: 0.55rem 0.7rem; border: 2px solid var(--line); border-radius: 10px; font: inherit; }
+.cards-index { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.25rem; }
+.cards-index a { background: var(--blue-tint); color: var(--blue-dark); text-decoration: none; font-weight: 700; font-size: 0.88rem; padding: 0.25rem 0.6rem; border-radius: 999px; }
+.code-card { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 0.8rem 1rem 0.6rem; margin: 0.8rem 0; }
+.code-card h3 { display: inline; margin: 0 0.5rem 0 0; font-size: 1.15rem; }
+.code-card .skill { font-size: 0.8rem; font-weight: 700; color: var(--orange-dark); background: var(--orange-tint); padding: 0.1rem 0.5rem; border-radius: 999px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 0.6rem; }
+@media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
+.col-label { margin: 0 0 0.35rem; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.col.python pre { margin: 0; background: #1a202c; color: #f7fafc; border-radius: 8px; padding: 0.7rem 0.8rem; overflow-x: auto; font-size: 0.86rem; line-height: 1.45; }
+.col.python code { font-family: "JetBrains Mono", monospace; background: none; padding: 0; color: inherit; }
+.copy { font: inherit; font-size: 0.78rem; font-weight: 800; text-transform: none; letter-spacing: 0; background: var(--blue); color: white; border: 0; border-radius: 6px; padding: 0.15rem 0.6rem; cursor: pointer; }
+.card-note { margin: 0.6rem 0 0.1rem; font-size: 0.92rem; color: var(--ink); background: var(--blue-tint); border-radius: 8px; padding: 0.45rem 0.7rem; }
+.drawers { font-size: 0.78rem; color: var(--muted); margin: 0.4rem 0 0; }
+/* Block shapes in MakeCode drawer colours */
+.blk { --c: #1E90FF; margin: 2px 0; font-family: "Nunito", system-ui, sans-serif; font-weight: 700; font-size: 0.88rem; color: white; }
+.blk-head { display: inline-block; background: var(--c); border-radius: 4px; padding: 0.3rem 0.6rem; box-shadow: inset 0 -2px 0 rgba(0,0,0,0.18); white-space: pre-wrap; }
+.blk.c > .blk-head { border-radius: 6px 6px 0 6px; }
+.blk-body { border-left: 12px solid var(--c); padding: 2px 0 2px 4px; min-height: 0.8rem; }
+.blk-foot { width: 7rem; height: 0.7rem; background: var(--c); border-radius: 0 0 6px 6px; }
+.blocks > .blk + .blk { margin-top: 0.6rem; }
+.cols > * { min-width: 0; }
+.col.blocks { overflow-x: auto; }

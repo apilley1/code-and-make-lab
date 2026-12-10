@@ -1,0 +1,24 @@
+.help-page { display: block; height: auto; }
+.help { max-width: 52rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; line-height: 1.55; color: var(--ink); }
+.help .lead { font-size: 1.1rem; }
+.help h2 { color: var(--blue); font-size: 1.7rem; margin: 2rem 0 0.5rem; padding-top: 0.5rem; border-top: 3px solid var(--orange); }
+.help h3 { color: var(--blue-dark); font-size: 1.2rem; margin: 1.4rem 0 0.4rem; }
+.help dt { font-weight: 800; margin-top: 0.6rem; }
+.help dd { margin: 0.1rem 0 0 1.2rem; }
+.help code { font-family: "JetBrains Mono", monospace; font-size: 0.88em; background: var(--blue-tint); padding: 0.05em 0.3em; border-radius: 4px; }
+.help table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; font-size: 0.95rem; }
+.help th, .help td { border: 1px solid var(--line); padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; }
+.help th { background: var(--blue-tint); }
+.help .small { font-size: 0.85rem; color: var(--muted); margin-top: 2.5rem; }
+.help h4 { color: var(--ink); font-size: 1.05rem; margin: 1.1rem 0 0.3rem; }
+.help .connect { background: white; border: 1px solid var(--line); border-left: 5px solid var(--orange); border-radius: 10px; padding: 1rem 1.1rem; margin: 0.75rem 0; }
+.help .connect label { display: block; font-weight: 700; margin: 0.6rem 0 0.2rem; }
+.help .connect input, .help .connect textarea { width: 100%; padding: 0.45rem; border: 2px solid var(--line); border-radius: 8px; font: inherit; }
+.help .connect textarea { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; }
+.help .connect > .site-btn { margin-top: 0.8rem; }
+.help .t-row { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.help .t-row a { text-decoration: none; }
+.help .t-msg { color: var(--red); font-weight: 700; min-height: 1.2em; }
+.help .t-current { color: var(--muted); font-size: 0.92rem; }
+.t-settings { border: 1px solid var(--line, #d9dee8); border-radius: 10px; padding: 0.5rem 0.8rem 0.8rem; margin: 0.6rem 0; }
+.t-settings legend { font-weight: 700; padding: 0 0.3rem; }

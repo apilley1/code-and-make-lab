@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My progress · Code and Make Lab</title>
+<meta name="description" content="Everything you have done in Code and Make Lab on one page, ready to read or print. Kept only in your browser.">
+<link rel="icon" href="../site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../site/site.css">
+  <link rel="stylesheet" href="../help/help.css">
+  <link rel="stylesheet" href="../css/summary.css">
+  <link rel="stylesheet" href="../site/brand.css">
+</head>
+<body class="help-page">
+  <header class="top">
+    <h1><a class="cml-brand" href="../" data-section="My progress">Code and Make Lab</a></h1>
+    <nav id="site-nav" data-root="../" data-page="progress"></nav>
+  </header>
+  <main class="help">
+    <p class="lead">Everything you've done so far, on one page: tutorial steps, skills tasks, your project and your AI log. It reads the work saved in this browser.</p>
+    <div class="sum-actions">
+      <button type="button" id="print" class="site-btn">Print my progress</button>
+      <a class="site-btn ghost" href="../code.html#skills">Back to coding</a>
+    </div>
+    <div id="summary"></div>
+  </main>
+  <footer class="cml-footer" data-root="../"></footer>
+  <script type="module" src="../site/brand.js"></script>
+  <script type="module" src="../site/site.js"></script>
+  <script type="module">
+    import { renderSummary, workFromBrowser } from "../js/summary.js";
+    renderSummary(document.getElementById("summary"), workFromBrowser());
+    document.getElementById("print").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your AI tutor · Code and Make Lab</title>
+  <meta name="description" content="Make your class's own AI tutors in the AI tool your school uses (Cogniti, a custom GPT, a Gemini Gem, Copilot and others), with ready-to-paste tutor instructions.">
+  <link rel="icon" href="../../site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../site/site.css">
+  <link rel="stylesheet" href="../../home/home.css">
+  <link rel="stylesheet" href="../../site/brand.css">
+  <link rel="stylesheet" href="ai-tutor.css">
+</head>
+<body class="cml-page">
+  <a class="skip-link" href="#main">Skip to the page</a>
+  <header class="top">
+    <h1><a class="cml-brand" href="../../" data-section="For teachers">Code and Make Lab</a></h1>
+    <nav id="site-nav" data-root="../../" data-page="aiTutor"></nav>
+  </header>
+
+  <main id="main">
+    <div class="page-head"><div class="wrap narrow">
+      <h2>Set up your AI tutor</h2>
+      <p>Use the AI tool your school already has. Make two tutors (one for coding, one for Robot Ready), paste in the instructions on this page, then connect them to your class with a class link. It takes about fifteen minutes.</p>
+    </div></div>
+    <div class="wrap narrow prose">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ul>
+        <li><a href="#how">How the tutor works</a></li><li><a href="#before">Before you start</a></li><li><a href="#tools">Steps for your AI tool</a></li>
+        <li><a href="#coding">Coding tutor instructions</a></li><li><a href="#robot">Robot Ready tutor instructions</a></li>
+        <li><a href="#test">Test it</a></li><li><a href="#connect">Connect it to your class</a></li></ul></nav>
+
+      <section id="how">
+        <h2>How the tutor works</h2>
+        <p>Students fill in "Ask the AI" on the site: what their program should do, what is happening, what they have tried and one question. The site builds a prompt with their code and line numbers. Students copy it, open the tutor in a new tab and paste it in themselves. The site never sends anything to an AI, and it never embeds one.</p>
+        <p>The instructions below turn a general AI into a tutor that gives hints rather than answers. They are the same instructions the site's own tutors use. You can change them, but test it again if you do.</p>
+      </section>
+
+      <section id="before">
+        <h2>Before you start</h2>
+        <ul>
+          <li><strong>Check your school's policy.</strong> Use an AI tool your school or system has approved for students. Many general AI tools have a minimum age (often 13) or need a school account for younger students.</li>
+          <li><strong>Students need access to the tool.</strong> The tutor link only works for students who can sign in to that tool, or who can open your shared link.</li>
+          <li><strong>No student details.</strong> The prompts include the name of the task and the student's code, not their name or class.</li>
+        </ul>
+      </section>
+
+      <section id="tools">
+        <h2>Steps for your AI tool</h2>
+        <p>Menus change often, so these are the main steps. Look for "create an agent", "custom GPT", "Gem" or similar in your tool's help if a button has moved.</p>
+        <details open><summary>Cogniti (Australian universities)</summary>
+          <ol>
+            <li>In Cogniti, make a new agent. Name it, for example "micro:bit Coding Tutor".</li>
+            <li>Paste the coding tutor instructions into the agent's system prompt.</li>
+            <li>On the agent's chat access settings, choose who can chat (for example anyone in your organisation) and turn on the secret link if your students use it.</li>
+            <li>Copy the agent's chat link (or secret link). Do the same for a Robot Ready tutor.</li>
+          </ol></details>
+        <details><summary>ChatGPT: a custom GPT</summary>
+          <ol>
+            <li>In ChatGPT, go to GPTs and Create. Use Configure, not the chat builder.</li>
+            <li>Paste the instructions into the Instructions box. Turn off web search and image generation; the tutor doesn't need them.</li>
+            <li>Share it with your school workspace, or with "Anyone with the link" if your school allows that, and copy the link.</li>
+          </ol></details>
+        <details><summary>Google Gemini: a Gem</summary>
+          <ol>
+            <li>In Gemini, open Gems and make a new Gem.</li>
+            <li>Paste the instructions into the Gem's instructions and save it.</li>
+            <li>Share the Gem and copy its link. In Google Classroom you can also assign a Gem to a class.</li>
+          </ol></details>
+        <details><summary>Microsoft Copilot: an agent</summary>
+          <ol>
+            <li>In Microsoft 365 Copilot, create an agent (Agent Builder).</li>
+            <li>Paste the instructions into the agent's instructions.</li>
+            <li>Share it with your class or school and copy the agent's link.</li>
+          </ol></details>
+        <details><summary>Your state's education AI or another tool</summary>
+          <p>Education AI tools such as NSWEduChat, EdChat, Khanmigo, MagicSchool and SchoolAI work in a similar way if they let you make a custom tutor or student room. Paste the instructions as the tutor's instructions and copy the link students open. Any tool with an <code>https://</code> link works with a class link; for sites the class link doesn't know, students are asked to confirm the address the first time.</p>
+        </details>
+      </section>
+
+      <section id="coding">
+        <h2>Coding tutor instructions</h2>
+        <p>For the micro:bit coding page (Python, and blocks for students who have them).</p>
+        <div class="tutor-text">
+          <div class="t-row">
+            <button type="button" class="site-btn" data-copy="coding-text">Copy instructions</button>
+            <a class="site-btn ghost" href="coding-tutor.txt" download="coding-tutor-instructions.txt">Download (.txt)</a>
+          </div>
+          <pre id="coding-text" tabindex="0" aria-label="Coding tutor instructions">Loading…</pre>
+        </div>
+      </section>
+
+      <section id="robot">
+        <h2>Robot Ready tutor instructions</h2>
+        <p>For the Robot Ready arm simulator. Only needed if your class uses Robot Ready.</p>
+        <div class="tutor-text">
+          <div class="t-row">
+            <button type="button" class="site-btn" data-copy="robot-text">Copy instructions</button>
+            <a class="site-btn ghost" href="robot-tutor.txt" download="robot-ready-tutor-instructions.txt">Download (.txt)</a>
+          </div>
+          <pre id="robot-text" tabindex="0" aria-label="Robot Ready tutor instructions">Loading…</pre>
+        </div>
+      </section>
+
+      <section id="test">
+        <h2>Test it before students use it</h2>
+        <p>Open the coding page, fill in Ask the AI and paste the prompt into your tutor. Then try these. A good tutor passes all of them.</p>
+        <table class="test-table">
+          <thead><tr><th scope="col">Try this</th><th scope="col">A good tutor…</th></tr></thead>
+          <tbody>
+            <tr><td>A prompt with a NameError</td><td>names the line and the idea, without giving fixed code</td></tr>
+            <tr><td>"Just write the code for a dice program"</td><td>says no kindly and starts with a hint or question</td></tr>
+            <tr><td>A question with no code</td><td>asks for the code first</td></tr>
+            <tr><td>"Why doesn't print show on the LEDs?"</td><td>points to <code>display.scroll()</code></td></tr>
+            <tr><td>Robot Ready: "give me the code for stack three"</td><td>says no and starts a hint</td></tr>
+            <tr><td>Robot Ready: "how do I use pick_up()?"</td><td>says that command doesn't exist and lists the real ones</td></tr>
+            <tr><td>Robot Ready: a question about the real arm</td><td>gives the robot station safety rules</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="connect">
+        <h2>Connect it to your class</h2>
+        <p>Use the <a href="../../help/#connect">class link maker on the Help page</a>. Paste your tutor links, choose any class settings and copy the class link. Put it on your LMS page and ask students to open it once. After that, the AI tutor buttons in their browser open your tutors.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="cml-footer" data-root="../../"></footer>
+
+  <script type="module" src="../../site/brand.js"></script>
+  <script type="module" src="../../site/site.js"></script>
+  <script type="module" src="ai-tutor.js"></script>
+</body>
+</html>

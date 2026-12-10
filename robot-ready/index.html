@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Ready · Code and Make Lab</title>
+<meta name="description" content="Robot Ready: a robot arm simulator where students write short Python programs to pick up and place blocks. Opened with a class code.">
+<link rel="icon" href="../site/favicon.svg" type="image/svg+xml">
+<meta name="claude:search" content="Robot Ready is a browser simulator of the open-source SO-101 robot arm for Year 7 students. Move the six joints with sliders, save poses, then write a short Python program to pick up coloured blocks and place or stack them in a tray. Three challenges check the result automatically. A 3D view of the arm on a bench sits between a joints panel and a code editor; also known as a robot arm coding simulator.">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="../site/site.css">
+<link rel="stylesheet" href="../site/brand.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/examples/jsm/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+<script src="vendor/skulpt/skulpt.min.js"></script>
+<script src="vendor/skulpt/skulpt-stdlib.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <h1 class="brand"><a class="cml-brand" href="../" data-section="Robot Ready">Code and Make Lab: Robot Ready</a></h1>
+  <nav id="site-nav" data-root="../" data-page="robot"></nav>
+  <div class="topbar-mid">
+    <label for="challengeSelect" class="sr-only">Challenge</label>
+    <select id="challengeSelect" title="Choose a challenge">
+      <option value="free">Free play</option>
+      <option value="c1">Challenge 1: Pick and place</option>
+      <option value="c2">Challenge 2: Stack three</option>
+      <option value="c3">Challenge 3: Only if it is there</option>
+    </select>
+  </div>
+  <div class="topbar-actions">
+    <button id="btnSave" class="btn ghost" title="Download your program and poses as a .robot.json file">Save program</button>
+    <button id="btnLoad" class="btn ghost" title="Open a .robot.json file">Load program</button>
+    <input id="fileInput" type="file" accept=".json,.robot.json,application/json" hidden>
+    <button id="btnLog" class="btn ghost" aria-haspopup="dialog" title="See your AI log, download it or copy it">AI log <span id="logBadge" class="badge" hidden></span></button>
+    <button id="btnTeacher" class="btn ghost small" aria-haspopup="dialog">Teacher: real arm</button>
+    <button id="btnCredits" class="btn ghost small" aria-haspopup="dialog">Credits</button>
+    <button id="btnRealStop" class="btn stop" hidden>STOP real arm</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- Left: joints and poses -->
+  <section class="panel left" id="jointsPanel" aria-label="Joints and poses">
+    <h2>Joints</h2>
+    <div id="sliders" class="sliders"></div>
+    <div class="gripper-row">
+      <button id="btnOpen" class="btn small">Open gripper</button>
+      <button id="btnClose" class="btn small">Close gripper</button>
+      <button id="btnHome" class="btn small">Home</button>
+    </div>
+    <h2>Poses</h2>
+    <form id="poseForm" class="pose-form" autocomplete="off">
+      <label for="poseName" class="sr-only">Pose name</label>
+      <input id="poseName" type="text" placeholder="name, e.g. my_pose" maxlength="30" spellcheck="false">
+      <button type="submit" class="btn small primary">Save pose</button>
+    </form>
+    <p id="poseMsg" class="hint" role="status"></p>
+    <ul id="poseList" class="pose-list" aria-label="Saved poses"></ul>
+  </section>
+
+  <!-- Centre: 3D view -->
+  <section class="panel centre" aria-label="3D view">
+    <div id="view" class="view" tabindex="0" role="application" aria-label="3D view of the robot arm. Drag to orbit, scroll to zoom."></div>
+    <div class="view-tools">
+      <button id="btnResetView" class="btn small light">Reset view</button>
+      <button id="btnResetScene" class="btn small light">Reset scene</button>
+    </div>
+    <div id="bumpToast" class="toast" role="alert" hidden></div>
+    <div id="loading" class="loading">Loading the SO-101 robot model...</div>
+    <div class="legend" aria-label="Block key">
+      <span><i class="sw red">R</i>red</span>
+      <span><i class="sw blue">B</i>blue</span>
+      <span><i class="sw yellow">Y</i>yellow</span>
+      <span><i class="sw tray"></i>tray</span>
+    </div>
+  </section>
+
+  <!-- Right: challenge, code, output -->
+  <section class="panel right" aria-label="Program">
+    <div id="challengeCard" class="challenge">
+      <div class="challenge-head">
+        <h2 id="challengeTitle">Free play</h2>
+        <button id="btnStarter" class="btn tiny light" title="Replace the code with this challenge's starter code">Starter code</button>
+      </div>
+      <p id="challengeBooklet" class="school-booklet" hidden></p>
+      <p id="challengeText"></p>
+      <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+    </div>
+    <div class="editor-wrap">
+      <div class="editor" id="editor">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <div class="code-area">
+          <div class="run-line" id="runLine" hidden></div>
+          <pre class="code-hl" id="codeHl" aria-hidden="true"></pre>
+          <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python program"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="run-bar">
+      <button id="btnRun" class="btn primary">Run</button>
+      <button id="btnStep" class="btn" title="Run one robot command at a time">Step</button>
+      <button id="btnStop" class="btn" disabled>Stop</button>
+      <button id="btnAsk" class="btn ask" aria-haspopup="dialog" title="Build a clear question for the AI tutor">Ask the AI</button>
+      <span id="runState" class="run-state" role="status">Ready</span>
+    </div>
+    <div class="out-tabs" role="tablist" aria-label="Messages, mission log and test worlds">
+      <button type="button" role="tab" id="tabOut" aria-selected="true" aria-controls="output">Messages</button>
+      <button type="button" role="tab" id="tabMission" aria-selected="false" aria-controls="missionPanel">Mission log</button>
+      <button type="button" role="tab" id="tabWorlds" aria-selected="false" aria-controls="worldsPanel">Test in 10 worlds</button>
+      <span id="replayBadge" class="replay-badge" hidden>Replaying</span>
+    </div>
+    <div class="output" id="output" role="tabpanel" aria-labelledby="tabOut" aria-live="polite"></div>
+    <div class="out-panel" id="missionPanel" role="tabpanel" aria-labelledby="tabMission" hidden>
+      <p id="missionNote" class="ml-note"></p>
+      <ol id="missionList" class="ml-list"></ol>
+    </div>
+    <div class="out-panel" id="worldsPanel" role="tabpanel" aria-labelledby="tabWorlds" hidden>
+      <p class="ml-note">Real blocks are never placed perfectly. This runs your program in 10 worlds where the blocks are a few millimetres off their spots<span class="c3-only"> (and the red block is sometimes missing)</span>, and shows which worlds pass. <a href="../help/#simulation" target="_blank" rel="noopener">Why test in simulation?</a></p>
+      <p><button type="button" id="btnWorlds" class="btn primary small">Test my program in 10 worlds</button></p>
+      <p id="worldsSummary" class="worlds-summary" role="status"></p>
+      <ol id="worldsList" class="worlds-list"></ol>
+    </div>
+  </section>
+</main>
+
+<!-- Credits dialog -->
+<dialog id="creditsDlg" class="dlg" aria-labelledby="creditsTitle">
+  <div class="dlg-head"><h2 id="creditsTitle">Credits and licences</h2><button class="btn small light" data-close>Close</button></div>
+  <div class="dlg-body" id="creditsBody"></div>
+</dialog>
+
+<!-- Teacher real-arm dialog -->
+<dialog id="teacherDlg" class="dlg wide" aria-labelledby="teacherTitle">
+  <div class="dlg-head"><h2 id="teacherTitle">Teacher: real arm (experimental)</h2><button class="btn small light" data-close>Close</button></div>
+  <div class="dlg-body" id="teacherBody"></div>
+</dialog>
+
+<!-- Ask the AI dialog -->
+<dialog id="askDlg" class="dlg wide" aria-labelledby="askTitle">
+  <div class="dlg-head"><h2 id="askTitle">Ask the AI tutor</h2><button class="btn small light" data-close>Close</button></div>
+  <div class="dlg-body">
+    <form id="askForm" class="ask-form" novalidate>
+      <p class="hint">Fill in all four boxes first. They turn your question into a clear prompt, with your code and the last messages attached. Nothing is sent to the AI until you paste it in yourself.</p>
+      <p id="askContext" class="note"></p>
+      <label for="ask-explain">1. What is my program meant to do?</label>
+      <textarea id="ask-explain" rows="2" placeholder="It should pick up the red block and drop it in the tray..."></textarea>
+      <label for="ask-happening">2. What is happening instead?</label>
+      <textarea id="ask-happening" rows="3" placeholder="The arm goes down but the block is not picked up..."></textarea>
+      <div class="ask-last"><button type="button" id="btnLastMsg" class="btn tiny light">Add the last message</button> <span id="lastMsgPreview" class="hint"></span></div>
+      <label for="ask-tried">3. What have I tried?</label>
+      <textarea id="ask-tried" rows="2" placeholder="I used Step to run one line at a time and saw..."></textarea>
+      <label for="ask-question">4. My one precise question</label>
+      <textarea id="ask-question" rows="2" placeholder="Why does...? What does ... mean? How can I check...?"></textarea>
+      <ul id="askProblems" class="problems" aria-live="polite"></ul>
+      <button type="submit" class="btn primary">Build my prompt</button>
+    </form>
+
+    <section id="askResult" hidden>
+      <h3>Your prompt</h3>
+      <p class="hint">Read it through. Then copy it and paste it into the AI tutor. Copying adds it to your AI log.</p>
+      <textarea id="promptOut" class="mono" rows="10" readonly></textarea>
+      <div class="ta-row">
+        <button type="button" id="btnCopyPrompt" class="btn primary">Copy prompt</button>
+        <a id="openTutor" class="btn" target="robot-ready-ai-tutor" rel="noopener" hidden>Open the AI tutor</a>
+        <span id="noTutor" class="hint" hidden>Your teacher will give you the link to the AI tutor (on Canvas).</span>
+      </div>
+      <p id="copyMsg" class="hint" role="status"></p>
+    </section>
+
+    <section id="reflect" class="reflect" hidden>
+      <h3>After the AI answers</h3>
+      <p class="hint">Finish this log entry. Don't just trust the AI: test it in the simulator.</p>
+      <label for="r-reply">What did the AI say? (sum it up in your own words, or paste the key part)</label>
+      <textarea id="r-reply" rows="3"></textarea>
+      <label for="r-checked">How did I check it? (for example: ran it, used Step, watched the arm, read the command list)</label>
+      <textarea id="r-checked" rows="2"></textarea>
+      <fieldset id="r-verdict"><legend>Was the AI right?</legend></fieldset>
+      <label for="r-why">Why do I think so?</label>
+      <textarea id="r-why" rows="2"></textarea>
+      <label for="r-changed">What did I change in my program because of it?</label>
+      <textarea id="r-changed" rows="2"></textarea>
+      <p id="r-status" class="hint" role="status"></p>
+    </section>
+  </div>
+</dialog>
+
+<!-- AI log dialog -->
+<dialog id="logDlg" class="dlg wide" aria-labelledby="logTitle">
+  <div class="dlg-head"><h2 id="logTitle">My AI log</h2><button class="btn small light" data-close>Close</button></div>
+  <div class="dlg-body">
+    <p class="hint">Every prompt you copy is recorded here. It is kept in this browser, and inside your program file when you press Save program. Print it, download it or copy it to hand in with your work.</p>
+    <div class="profile">
+      <label for="p-name">Name</label><input id="p-name" type="text" autocomplete="name">
+      <label for="p-class">Class</label><input id="p-class" type="text">
+    </div>
+    <div class="ta-row">
+      <button type="button" id="logPrint" class="btn primary">Print</button>
+      <button type="button" id="logCsv" class="btn">Download for Word/Excel (CSV)</button>
+      <button type="button" id="logCopy" class="btn">Copy as text</button>
+    </div>
+    <p id="logMsg" class="hint" role="status"></p>
+    <textarea id="logText" class="mono" rows="6" readonly hidden aria-label="AI log as text"></textarea>
+    <ul id="logList" class="log-list"></ul>
+    <p id="logEmpty" class="hint">No entries yet. Press "Ask the AI", build a prompt and copy it.</p>
+  </div>
+</dialog>
+
+<!-- Printable AI log -->
+<section id="printArea" aria-hidden="true"></section>
+
+<script type="module" src="../site/brand.js"></script>
+<script type="module" src="../site/site.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

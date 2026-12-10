@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding · Code and Make Lab</title>
+<meta name="description" content="Write micro:bit Python in your browser with step-by-step skills tasks, guided projects, hints, error help and a simulator. Free, no accounts.">
+<link rel="icon" href="./site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="site/site.css">
+  <link rel="stylesheet" href="site/brand.css">
+</head>
+<body>
+  <header class="top">
+    <h1><a class="cml-brand" href="./" data-section="Coding">Code and Make Lab</a></h1>
+    <nav id="site-nav" data-root="./" data-page="coding"></nav>
+    <div class="top-actions">
+      <div id="mode-switch" class="mode-switch" role="group" aria-label="Editor" hidden>
+        <button type="button" data-mode="python" aria-pressed="true">Python</button>
+        <button type="button" data-mode="blocks" aria-pressed="false">Blocks</button>
+      </div>
+      <button type="button" id="toggle-assistant" class="button ghost" aria-pressed="false" hidden>Show AI assistant here</button>
+      <a id="open-assistant-top" class="button secondary" target="cml-ai-assistant" rel="noopener" hidden>Open the AI tutor</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="editor-pane" aria-label="Python editor">
+      <!-- The editor runs from python.microbit.org. allow="usb" lets it flash a micro:bit over WebUSB. -->
+      <iframe id="editor" title="micro:bit Python Editor"
+        allow="usb; clipboard-read; clipboard-write; autoplay; camera; microphone"></iframe>
+      <!-- Blocks mode (MakeCode), only after the class code is entered. -->
+      <iframe id="makecode" title="MakeCode blocks editor" hidden
+        allow="usb; clipboard-read; clipboard-write; autoplay; camera; microphone"></iframe>
+    </section>
+
+    <aside class="side">
+      <div class="code-status" id="code-status" role="status">Waiting for the editor…</div>
+
+      <nav class="tabs" role="tablist" aria-label="Panels">
+        <button type="button" role="tab" id="tab-task" aria-controls="panel-task" aria-selected="false">Skills</button>
+        <button type="button" role="tab" id="tab-project" aria-controls="panel-project" aria-selected="false">Project</button>
+        <button type="button" role="tab" id="tab-ask" aria-controls="panel-ask" aria-selected="true">Ask the AI</button>
+        <button type="button" role="tab" id="tab-log" aria-controls="panel-log" aria-selected="false">AI log <span id="log-badge" class="badge" hidden></span></button>
+      </nav>
+
+      <!-- TASK -->
+      <section id="panel-task" role="tabpanel" aria-labelledby="tab-task" hidden>
+        <label for="task-select">Choose a skills task</label>
+        <select id="task-select"></select>
+        <p class="hint">Each task keeps its own code in this browser, so you can switch between them.</p>
+        <p id="pacing-note" class="hint" hidden>🔒 Your teacher has set tasks to open in order: finish one to open the next.</p>
+        <div class="card">
+          <p id="task-booklet" class="school-booklet" hidden></p>
+          <p class="eyebrow" id="task-skill"></p>
+          <h2 id="task-title"></h2>
+          <p id="task-goal"></p>
+          <p id="task-external" hidden><a id="task-external-link" target="_blank" rel="noopener"></a></p>
+          <div id="guided" hidden></div>
+          <ul id="task-checks" class="checks"></ul>
+          <p id="task-progress" class="hint"></p>
+          <p id="task-towards" class="note" hidden></p>
+        </div>
+        <details class="badges-box" open>
+          <summary>My badges <span id="badge-count" class="pill"></span></summary>
+          <p class="hint">Finish a tutorial or project to earn its badge.</p>
+          <div id="badge-shelf"></div>
+        </details>
+        <div class="row">
+          <button type="button" id="reset-btn" class="ghost-dark">Reset to starter code</button>
+        </div>
+        <p id="blocks-task-note" class="note" hidden>You're in Blocks mode. The tutorials show where to find each block, and "Check my blocks" works on most steps. Switch back to Python with the button at the top.</p>
+        <details class="unlock">
+          <summary>Need to use blocks? Ask your teacher for the class code.</summary>
+          <div class="row">
+            <input type="text" id="blocks-code" aria-label="Class code for blocks" placeholder="Class code" autocomplete="off">
+            <button type="button" id="blocks-unlock" class="ghost-dark small">Unlock blocks</button>
+          </div>
+          <p id="blocks-msg" class="hint" role="status"></p>
+        </details>
+      </section>
+
+      <!-- PROJECT -->
+      <section id="panel-project" role="tabpanel" aria-labelledby="tab-project" hidden>
+        <nav id="stage-nav" class="stage-nav" aria-label="Project stages"></nav>
+        <div id="project-code-note" class="note" hidden>
+          The editor has a skills task open.
+          <button type="button" id="open-project-code" class="link">Open my project code</button>
+        </div>
+        <div id="stage-body" class="card"></div>
+        <div class="row">
+          <button type="button" id="portfolio-print" class="ghost-dark">Print my project portfolio</button>
+        </div>
+      </section>
+
+      <!-- ASK -->
+      <section id="panel-ask" role="tabpanel" aria-labelledby="tab-ask">
+        <form id="ask-form" novalidate>
+          <h2>Ask the AI assistant</h2>
+          <p class="hint">Fill this in first. It turns your question into a clear prompt, with your code attached.</p>
+          <p id="ask-context" class="note" hidden></p>
+          <p id="ask-school" class="school-note" hidden></p>
+
+          <label for="explain">1. In your own words, what is your program meant to do?</label>
+          <textarea id="explain" rows="3" placeholder="When I press button A it should…"></textarea>
+
+          <fieldset id="situation">
+            <legend>2. What is happening?</legend>
+          </fieldset>
+
+          <div id="error-wrap" hidden>
+            <label for="error">Copy the error message exactly (include the line number)</label>
+            <p class="field-tip">Where to find it: when your code has an error, a red bar appears under the simulator. Click the ▾ arrow on that bar to see the whole message, then select it and copy it here.</p>
+            <textarea id="error" rows="3" class="mono" placeholder="Traceback (most recent call last):&#10;  File &quot;main.py&quot;, line 5…"></textarea>
+            <div id="error-help" class="note error-help" aria-live="polite" hidden></div>
+          </div>
+
+          <div id="happened-wrap" hidden>
+            <label for="happened">What does it actually do, and what did you expect?</label>
+            <textarea id="happened" rows="2"></textarea>
+          </div>
+
+          <label for="tried">3. What have you already tried?</label>
+          <textarea id="tried" rows="2"></textarea>
+
+          <label for="question">4. Your precise question</label>
+          <textarea id="question" rows="2" placeholder="Why does…? How do I…? What does … mean?"></textarea>
+
+          <ul id="problems" class="problems" aria-live="polite"></ul>
+
+          <button type="submit" class="primary">Build my prompt</button>
+        </form>
+
+        <section id="result" hidden>
+          <h2>Your prompt</h2>
+          <p class="hint">Read it through. Then copy it and paste it into the class AI assistant. Copying adds it to your AI log.</p>
+          <textarea id="prompt-out" class="mono" rows="10" readonly></textarea>
+          <div class="row">
+            <button type="button" id="copy-btn" class="primary">Copy prompt</button>
+            <a id="open-assistant" class="button secondary" target="cml-ai-assistant" rel="noopener" hidden>Open the AI assistant</a>
+          </div>
+          <p id="copy-msg" class="hint" role="status"></p>
+        </section>
+
+        <section id="reflect" class="card reflect" hidden>
+          <h2>After the AI answers</h2>
+          <p class="hint">Finish this log entry. Don't just trust the AI: check it.</p>
+          <label for="r-reply">What did the AI say? (sum it up in your own words, or paste the key part)</label>
+          <textarea id="r-reply" rows="3"></textarea>
+          <label for="r-checked">How did you check it? (for example: tested in the simulator, read the Reference, tried it on the micro:bit)</label>
+          <textarea id="r-checked" rows="2"></textarea>
+          <fieldset id="r-verdict">
+            <legend>Was the AI right?</legend>
+          </fieldset>
+          <label for="r-why">Why do you think so?</label>
+          <textarea id="r-why" rows="2"></textarea>
+          <label for="r-changed">What did you change in your code because of it?</label>
+          <textarea id="r-changed" rows="2"></textarea>
+          <p id="r-status" class="hint" role="status"></p>
+        </section>
+      </section>
+
+      <!-- LOG -->
+      <section id="panel-log" role="tabpanel" aria-labelledby="tab-log" hidden>
+        <h2>My AI log</h2>
+        <p class="hint">Every prompt you copy is recorded here. Stored only in this browser: download a copy to keep it.</p>
+        <div class="profile">
+          <label for="p-name">Name</label><input id="p-name" type="text" autocomplete="name">
+          <label for="p-class">Class</label><input id="p-class" type="text">
+        </div>
+        <div class="row">
+          <button type="button" id="log-print" class="primary">Print</button>
+          <button type="button" id="log-csv" class="ghost-dark">Download for Word/Excel</button>
+          <button type="button" id="log-backup" class="ghost-dark">Save backup</button>
+          <label class="button ghost-dark file-btn">Restore backup<input type="file" id="log-restore" accept=".json,application/json" hidden></label>
+        </div>
+        <p id="log-msg" class="hint" role="status"></p>
+        <ul id="log-list" class="log-list"></ul>
+        <p id="log-empty" class="hint">No entries yet. Build a prompt in "Ask the AI" and copy it.</p>
+      </section>
+    </aside>
+    <section id="assistant-pane" class="assistant-pane" aria-label="Class AI assistant" hidden>
+      <div class="assistant-bar">
+        <strong>Class AI assistant</strong>
+        <span class="hint">Paste your prompt here. Asked to sign in again, or blank?
+          <a id="open-assistant-pane" target="cml-ai-assistant" rel="noopener">Open it in its own tab</a>.</span>
+      </div>
+      <iframe id="assistant-frame" title="Class AI assistant" allow="clipboard-read; clipboard-write; microphone"></iframe>
+    </section>
+  </main>
+
+  <!-- Printable AI log -->
+  <section id="print-area" aria-hidden="true"></section>
+
+  <script type="module" src="site/brand.js"></script>
+  <script type="module" src="site/site.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

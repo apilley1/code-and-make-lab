@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For teachers · Code and Make Lab</title>
+  <meta name="description" content="A getting-started guide for teachers: try it as a student, set class codes, plan a unit, run the first lesson, collect work, use the AI tutor and Robot Ready.">
+  <link rel="icon" href="../site/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../site/site.css">
+  <link rel="stylesheet" href="../home/home.css">
+  <link rel="stylesheet" href="../site/brand.css">
+</head>
+<body class="cml-page">
+  <a class="skip-link" href="#main">Skip to the page</a>
+  <header class="top">
+    <h1><a class="cml-brand" href="../" data-section="For teachers">Code and Make Lab</a></h1>
+    <nav id="site-nav" data-root="../" data-page="teacher"></nav>
+  </header>
+
+  <main id="main">
+    <div class="page-head"><div class="wrap narrow">
+      <h2>Getting started for teachers</h2>
+      <p>Code and Make Lab is free and needs no accounts. This page walks you from a first look to a first lesson. It covers the main steps and links to the Help page for the detail.</p>
+    </div></div>
+    <div class="wrap narrow prose">
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ul>
+        <li><a href="#try">Try it as a student</a></li><li><a href="#setup">Set up for your class</a></li><li><a href="#unit">Plan a unit</a></li>
+        <li><a href="#lesson">First lesson</a></li><li><a href="#handin">Saving and handing in</a></li><li><a href="#ai">AI tutor and AI log</a></li>
+        <li><a href="#robot">Robot Ready</a></li><li><a href="#access">Accessibility</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
+
+      <section id="try">
+        <h2>1. Try it as a student</h2>
+        <p>Open the <a href="../code.html">coding page</a> and work through Skills task 1 yourself. It takes about ten minutes, and you will see what students see: the tutorial steps, hints that appear one at a time, "Check my code", and the simulator. If you have a micro:bit V2, plug it in and use Send to micro:bit (Chrome or Edge).</p>
+        <p>Then look at <a href="../cards/">Code cards</a> and <a href="../progress/">My progress</a>, so you know where students will find help and where their work is collected.</p>
+      </section>
+
+      <section id="setup">
+        <h2>2. Set up for your class</h2>
+        <p>There is nothing to install and no accounts to create. What you set up depends on how your school uses the site.</p>
+        <h3>Option A: use the hosted site</h3>
+        <p>Share <code>codeandmakelab.com</code> with your students. Python coding works straight away. Two things are controlled by class codes and links that are set in the site's files, so they are decided by whoever hosts it. On the shared site, that is the site's author, so you will not be able to change those codes yourself. If your students need MakeCode blocks or Robot Ready, use Option B, or ask the site's author what is set up.</p>
+        <p>What you <em>can</em> do on the hosted site is connect your own AI tutors. See <a href="#ai">AI tutor and AI log</a> below.</p>
+        <h3>Option B: host your own copy</h3>
+        <p>The site is plain HTML, CSS and JavaScript with no build step, so you can copy the folder and host it free on Cloudflare Pages or GitHub Pages (no build command, output folder <code>/</code>). Your copy is then yours to set up:</p>
+        <table>
+          <thead><tr><th>Setting</th><th>What it does</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>Blocks class code</td><td>Unlocks MakeCode blocks for students who need them. Python stays the default.</td><td><code>js/config.js</code>, <code>blocksPasscode</code></td></tr>
+            <tr><td>Robot Ready class code</td><td>Opens Robot Ready. Until then it shows as locked. Use <code>""</code> to open it for everyone.</td><td><code>site/settings.js</code>, <code>robotReadyCode</code></td></tr>
+            <tr><td>Default AI tutor links</td><td>The coding tutor and the Robot Ready tutor that the buttons open.</td><td><code>site/settings.js</code>, <code>codingTutorUrl</code> and <code>robotTutorUrl</code></td></tr>
+          </tbody>
+        </table>
+        <p>The codes can be read by anyone who views the page source. They keep a class on track, they are not security. Change them each term if they spread.</p>
+        <p>If your school filters websites, your IT team will need to allow the micro:bit Python Editor, MakeCode and your AI tutor. The list of addresses is on the <a href="../help/#teachers">Help page for teachers</a>.</p>
+      </section>
+
+      <section id="unit">
+        <h2>3. Plan a unit</h2>
+        <p>Designed for Years 5 to 9 and built around the NSW Technology 7 to 8 syllabus (2023). It also lines up with the Australian Curriculum: Digital Technologies ideas of sequence, selection, iteration, data, testing and the design process. It is not endorsed by any education authority, so check the match against your own program. A suggested shape for about six to eight lessons:</p>
+        <table>
+          <thead><tr><th>Lessons</th><th>Students do</th><th>Ideas covered</th></tr></thead>
+          <tbody>
+            <tr><td>1 to 2</td><td>Skills tasks 1 and 2, first programs in the simulator</td><td>Sequence, output</td></tr>
+            <tr><td>3 to 4</td><td>Skills tasks 3 to 5</td><td>Selection, iteration, inputs and data</td></tr>
+            <tr><td>5 to 6</td><td>A guided project: Virtual pet, Night light, Reaction game or Radio messages</td><td>Variables, sensors, testing</td></tr>
+            <tr><td>7 to 8</td><td>The design project, in four stages</td><td>Design process, testing, evaluating</td></tr>
+          </tbody>
+        </table>
+        <p>Students who finish early can try the other guided projects or Robot Ready. Use this as a starting point and change it to suit your class.</p>
+      </section>
+
+      <section id="lesson">
+        <h2>4. The first lesson</h2>
+        <ol>
+          <li>Ask students to open Chrome or Edge and go to the site. Press "Start coding".</li>
+          <li>Start Skills task 1. Show them the tutorial steps and how hints appear one at a time.</li>
+          <li>Run the program in the simulator. Students with a micro:bit can send it over USB.</li>
+          <li>Press "Check my code" and read the feedback together.</li>
+          <li>Near the end, show them File, then "Download all my work", and where the file goes.</li>
+        </ol>
+        <p>Plain-English error help explains Python errors in student-friendly words, so students can often fix a problem themselves before they ask you.</p>
+        <p><strong>Focus streak and pacing.</strong> A small focus timer counts minutes on task; switching to another tab starts a new streak, and the AI tutor and micro:bit help count as on task. Nothing is penalised and nothing is sent anywhere. It's on unless you turn it off. Pacing (off unless you turn it on) opens tutorial steps and tasks in order, each after Check my code passes. Set both for your class with a class link: see <a href="../help/#class-settings">Class settings</a>.</p>
+      </section>
+
+      <section id="handin">
+        <h2>5. Saving and handing in work</h2>
+        <p>Student work saves automatically in the browser on that device. It is not on a server. Tell students to use File, then "Download all my work", and keep the file in their school folder or hand it in through your LMS.</p>
+        <p>To read the work, open <a href="../teacher/">Review student work</a> and choose the files. Each student's tutorial progress, skills tasks, code, project and AI log appear on one page, ready to read or print. The files are read in your browser only, and nothing is uploaded.</p>
+        <p>The files include the name and class a student types in, so treat them like any other student work. More detail is in <a href="../help/#review">Help: Reviewing student work</a>.</p>
+      </section>
+
+      <section id="ai">
+        <h2>6. AI tutor and AI log</h2>
+        <p>The site links to an AI tutor that a teacher sets up in their school's AI tool. The default tutors are <a href="https://cogniti.ai" rel="noopener">Cogniti</a> agents (an Australian university-built platform where teachers make their own AI agents), but any AI tool works: a custom GPT, a Gemini Gem, a Copilot agent or your state's education AI. The link opens in a new tab. Using a tutor needs your school's access to that tool; the rest of the site works without it.</p>
+        <p>Students fill in "Ask the AI": what the program should do, what is happening, what they have tried, and one clear question. The site builds a prompt that includes their code. Students copy it and paste it into the tutor themselves. Nothing is sent to any AI automatically.</p>
+        <p>Students then keep an AI log: the question, the answer, how they checked it, and whether the AI was right. It gives you something to look at when you talk with students about trusting and testing AI answers.</p>
+        <h3>Connect your school's tutors</h3>
+        <p>Set up your own tutors in the AI tool your school uses (<a href="ai-tutor/">Set up your AI tutor</a> has step-by-step guides and instructions to paste in), then use the <a href="../help/#connect">class link maker on the Help page</a>. It builds one link: put it on your LMS and ask students to open it once. After that, the AI buttons in their browser open your tutors. No files need to change. Links to well-known education AI tools are set straight away; for any other site, students are asked to confirm it first.</p>
+      </section>
+
+      <section id="robot">
+        <h2>7. Robot Ready</h2>
+        <p>Robot Ready is a simulator of a robot arm (an SO-101 style arm). Students write short Python-like programs to move it, then try three challenges that check the result. It stays locked until students type the class code, so they start with micro:bit coding first. It has its own AI tutor link and AI log.</p>
+      </section>
+
+      <section id="access">
+        <h2>8. Accessibility</h2>
+        <ul>
+          <li>The site uses Atkinson Hyperlegible Next, a typeface designed for readability, and clear contrast.</li>
+          <li>Menus and buttons work with a keyboard, and pages have a skip link.</li>
+          <li>Hints appear one at a time, so students are not faced with a wall of text.</li>
+          <li>Students can use MakeCode blocks if text coding is a barrier. Ask for the blocks class code.</li>
+          <li>The embedded editors are made by other organisations and follow their own accessibility work. Tell us if something does not work for a student.</li>
+        </ul>
+      </section>
+
+      <section id="faq" class="faq">
+        <h2>9. Questions teachers ask</h2>
+        <details><summary>Does it cost anything?</summary><p>No. There are no fees, accounts or ads.</p></details>
+        <details><summary>Do students need a micro:bit?</summary><p>No. The simulator runs in the page. A micro:bit V2 is recommended for the full experience. Sending code over USB needs Chrome or Edge.</p></details>
+        <details><summary>Where is student work stored?</summary><p>In the browser on that device, and in the files students download. If a student changes laptop or clears the browser's site data, the saved work is gone, so ask them to download their work regularly.</p></details>
+        <details><summary>Does it work without an AI tutor?</summary><p>Yes. The tutor link is optional. If a tutor is not set, the buttons for it are hidden.</p></details>
+        <details><summary>Can my school use it without changing anything?</summary><p>Yes, as long as your network allows the sites it needs. The Help page lists them.</p></details>
+        <details><summary>Is it the same as the official micro:bit editor?</summary><p>It embeds the official micro:bit Python Editor and adds tutorials, checks, projects and logs around it. It is independent and not endorsed by the Micro:bit Educational Foundation.</p></details>
+      </section>
+      <p>More detail: <a href="../help/#teachers">Help for teachers</a> and <a href="../privacy/">Privacy</a>.</p>
+    </div>
+  </main>
+  <footer class="cml-footer" data-root="../"></footer>
+  <script type="module" src="../site/brand.js"></script>
+  <script type="module" src="../site/site.js"></script>
+</body>
+</html>
